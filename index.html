@@ -1,1 +1,31 @@
 
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision 3 - English Learning App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Vision 3</h1>
+  <button id="themeToggle" class="icon-btn" title="Dark Mode">🌙</button>
+</header>
+
+<main id="homeView" class="home">
+  <p class="subtitle">Choose a lesson to start learning</p>
+  <div class="lesson-grid" id="lessonGrid"></div>
+</main>
+
+<section id="lessonView" class="lesson-view hidden">
+  <button class="back-btn" id="backToHome">← Back</button>
+  <h2 id="lessonTitle"></h2>
+  <div class="btn-grid" id="lessonButtons"></div>
+  <div id="contentArea" class="content-area"></div>
+</section>
+
+<script src="data/lesson1.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
