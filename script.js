@@ -1,13 +1,11 @@
 // ==================== MAIN APP LOGIC ====================
 
-// ---------- THEME ----------
 const themeToggle = document.getElementById("themeToggle");
 themeToggle.addEventListener("click", () => {
   document.body.classList.toggle("dark");
   themeToggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
 });
 
-// ---------- VIEWS ----------
 const homeView = document.getElementById("homeView");
 const lessonView = document.getElementById("lessonView");
 const lessonGrid = document.getElementById("lessonGrid");
@@ -17,9 +15,7 @@ const contentArea = document.getElementById("contentArea");
 const backToHome = document.getElementById("backToHome");
 
 let currentLessonId = null;
-let currentTab = null;
 
-// ---------- HOME ----------
 function renderHome() {
   lessonGrid.innerHTML = "";
   Object.keys(window.LESSONS).forEach(id => {
@@ -39,7 +35,6 @@ function openLesson(id) {
   lessonView.classList.remove("hidden");
   lessonTitle.textContent = lesson.title;
   contentArea.innerHTML = "";
-  currentTab = null;
 
   const tabs = [
     { key: "reading", label: "📖 Reading" },
@@ -61,7 +56,6 @@ function openLesson(id) {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".menu-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      currentTab = t.key;
       renderTab(t.key);
     });
     lessonButtons.appendChild(btn);
@@ -72,11 +66,9 @@ backToHome.addEventListener("click", () => {
   lessonView.classList.add("hidden");
   homeView.classList.remove("hidden");
   contentArea.innerHTML = "";
-  currentTab = null;
   document.querySelectorAll(".menu-btn").forEach(b => b.classList.remove("active"));
 });
 
-// ---------- TAB ROUTER ----------
 function renderTab(key) {
   const lesson = window.LESSONS[currentLessonId];
   contentArea.innerHTML = "";
@@ -86,7 +78,7 @@ function renderTab(key) {
   else if (key === "flashcard") renderFlashcards(lesson.flashcards, currentLessonId);
   else if (key === "blanks") renderBlanks(lesson.blanks);
   else if (key === "sentenceBuilder") renderSentenceBuilder(lesson.sentenceBuilder);
-  else if (key === "grammar") renderPlaceholder("Grammar section — coming soon. We will complete this together.");
+  else if (key === "grammar") renderPlaceholder("Grammar section — coming soon.");
   else if (key === "sampleQuestions") renderPlaceholder("Sample Questions — coming soon.");
 }
 
@@ -94,7 +86,6 @@ function renderPlaceholder(text) {
   contentArea.innerHTML = `<div class="placeholder-box">${text}</div>`;
 }
 
-// ---------- SPEAK ----------
 function speak(text) {
   if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
@@ -104,10 +95,8 @@ function speak(text) {
   window.speechSynthesis.speak(u);
 }
 
-// ---------- READING / CONVERSATION ----------
 function renderTextSection(section) {
   const wrap = document.createElement("div");
-
   const full = document.createElement("div");
   full.className = "full-text";
   full.textContent = section.fullText;
@@ -120,12 +109,8 @@ function renderTextSection(section) {
     const en = document.createElement("div");
     en.className = "sentence-en";
     en.innerHTML = `${s.en} <span class="speak" title="Click to hear">🔊</span>`;
-
     en.addEventListener("click", (e) => {
-      if (e.target.classList.contains("speak")) {
-        speak(s.en);
-        return;
-      }
+      if (e.target.classList.contains("speak")) { speak(s.en); return; }
       block.classList.toggle("revealed");
     });
 
@@ -149,40 +134,37 @@ function renderTextSection(section) {
     block.appendChild(kw);
     wrap.appendChild(block);
   });
-
   contentArea.appendChild(wrap);
 }
 
-function renderReading(reading) { renderTextSection(reading); }
-function renderConversation(conv) { renderTextSection(conv); }
+function renderReading(r) { renderTextSection(r); }
+function renderConversation(c) { renderTextSection(c); }
 
-// ==================== تغییر ۱: GAME ====================
+// ==================== GAME (نسخه اصلاح‌شده) ====================
 function renderGame(pairs) {
-  const shuffled = [...pairs].sort(() => Math.random() - 0.5).slice(0, 12);
+  const items = [...pairs].sort(() => Math.random() - 0.5).slice(0, 10);
   let selectedWord = null;
   let selectedDef = null;
-  let wrongDef = null;
 
   const wrap = document.createElement("div");
   wrap.className = "game-columns";
-
   const left = document.createElement("div");
   left.className = "game-col";
   left.innerHTML = "<h4>Words</h4>";
-
   const right = document.createElement("div");
   right.className = "game-col";
   right.innerHTML = "<h4>Definitions</h4>";
 
-  const wordsCol = shuffled.map(p => p.word).sort(() => Math.random() - 0.5);
-  const defsCol = shuffled.map(p => p.def).sort(() => Math.random() - 0.5);
-
-  function clearWrong() {
-    if (wrongDef) {
-      wrongDef.classList.remove("wrong");
-      wrongDef = null;
-    }
+  // پاک کردن همه قرمزها و انتخاب‌ها
+  function clearAllWrong() {
+    wrap.querySelectorAll(".wrong").forEach(el => el.classList.remove("wrong"));
   }
+  function clearAllSelected() {
+    wrap.querySelectorAll(".selected").forEach(el => el.classList.remove("selected"));
+  }
+
+  const wordsCol = items.map(p => p.word).sort(() => Math.random() - 0.5);
+  const defsCol = items.map(p => p.def).sort(() => Math.random() - 0.5);
 
   wordsCol.forEach(w => {
     const el = document.createElement("div");
@@ -191,12 +173,12 @@ function renderGame(pairs) {
     el.dataset.word = w;
     el.addEventListener("click", () => {
       if (el.classList.contains("correct")) return;
-      // پاک کردن قرمز از انتخاب اشتباه قبلی
-      clearWrong();
-      if (selectedWord) selectedWord.classList.remove("selected");
+      // با هر کلیک جدید: تمام قرمزها و انتخاب‌های قبلی پاک شوند
+      clearAllWrong();
+      clearAllSelected();
       selectedWord = el;
+      selectedDef = null;
       el.classList.add("selected");
-      tryMatch();
     });
     left.appendChild(el);
   });
@@ -208,49 +190,45 @@ function renderGame(pairs) {
     el.dataset.def = d;
     el.addEventListener("click", () => {
       if (el.classList.contains("correct")) return;
-      // پاک کردن قرمز از انتخاب اشتباه قبلی
-      clearWrong();
-      if (selectedDef) selectedDef.classList.remove("selected");
-      selectedDef = el;
-      el.classList.add("selected");
-      tryMatch();
+      // با هر کلیک جدید: تمام قرمزها و انتخاب‌های قبلی پاک شوند
+      clearAllWrong();
+      clearAllSelected();
+
+      if (!selectedWord) {
+        // اگر کلمه‌ای انتخاب نشده، این تعریف را انتخاب کن
+        selectedDef = el;
+        el.classList.add("selected");
+        return;
+      }
+
+      // بررسی تطابق
+      const pair = items.find(p => p.word === selectedWord.dataset.word && p.def === el.dataset.def);
+      if (pair) {
+        selectedWord.classList.add("correct");
+        selectedWord.classList.remove("selected");
+        el.classList.add("correct");
+        selectedWord = null;
+        selectedDef = null;
+      } else {
+        // اشتباه: فقط تعریف قرمز شود، کلمه انتخاب‌شده سفید بماند
+        el.classList.add("wrong");
+        selectedWord.classList.remove("selected");
+        selectedWord = null;
+        selectedDef = null;
+      }
     });
     right.appendChild(el);
   });
-
-  function tryMatch() {
-    if (!selectedWord || !selectedDef) return;
-    const pair = shuffled.find(p => p.word === selectedWord.dataset.word && p.def === selectedDef.dataset.def);
-    if (pair) {
-      clearWrong();
-      selectedWord.classList.remove("selected");
-      selectedDef.classList.remove("selected");
-      selectedWord.classList.add("correct");
-      selectedDef.classList.add("correct");
-      selectedWord = null;
-      selectedDef = null;
-    } else {
-      // فقط تعریف (ستون راست) قرمز شود و در کلیک بعدی پاک شود
-      selectedDef.classList.remove("selected");
-      selectedDef.classList.add("wrong");
-      wrongDef = selectedDef;
-      selectedDef = null;
-      // کلمه انتخاب‌شده هم از حالت selected خارج شود
-      if (selectedWord) selectedWord.classList.remove("selected");
-      selectedWord = null;
-    }
-  }
 
   wrap.appendChild(left);
   wrap.appendChild(right);
   contentArea.appendChild(wrap);
 }
 
-// ==================== تغییر ۲: FLASHCARD با معنی فارسی ====================
+// ==================== FLASHCARD (با معنی فارسی) ====================
 function renderFlashcards(cards, lessonId) {
   const storageKey = `fc_${lessonId}`;
   let progress = JSON.parse(localStorage.getItem(storageKey) || "{}");
-
   let idx = 0;
   const wrap = document.createElement("div");
 
@@ -264,8 +242,8 @@ function renderFlashcards(cards, lessonId) {
       <div class="flashcard-inner">
         <div class="flashcard-face flashcard-front">${card.front}</div>
         <div class="flashcard-face flashcard-back">
-          ${card.back}
-          ${card.fa ? `<div style="margin-top:8px;font-size:0.9rem;opacity:0.9;direction:rtl;">${card.fa}</div>` : ""}
+          <div>${card.back}</div>
+          <div style="margin-top:10px;font-size:0.95rem;direction:rtl;">${card.fa || ""}</div>
         </div>
       </div>`;
     fc.addEventListener("click", () => fc.classList.toggle("flipped"));
@@ -313,7 +291,7 @@ function renderFlashcards(cards, lessonId) {
   contentArea.appendChild(wrap);
 }
 
-// ==================== تغییر ۳: FILL IN THE BLANKS ====================
+// ==================== FILL IN THE BLANKS (نمایش پاسخ درست) ====================
 function renderBlanks(blanks) {
   const wrap = document.createElement("div");
   blanks.forEach((b, i) => {
@@ -330,7 +308,6 @@ function renderBlanks(blanks) {
     hint.textContent = `راهنما: ${b.hint}`;
     row.appendChild(hint);
 
-    // خط نمایش پاسخ درست (مخفی در ابتدا)
     const answerLine = document.createElement("div");
     answerLine.className = "fa-hint";
     answerLine.style.color = "#c62828";
@@ -361,7 +338,7 @@ function renderBlanks(blanks) {
   contentArea.appendChild(wrap);
 }
 
-// ==================== تغییر ۴: SENTENCE BUILDER ====================
+// ==================== SENTENCE BUILDER (برگشت کلمات در اشتباه) ====================
 function renderSentenceBuilder(list) {
   const wrap = document.createElement("div");
   let current = 0;
@@ -377,10 +354,8 @@ function renderSentenceBuilder(list) {
     pool.className = "sb-pool";
     const answerBox = document.createElement("div");
     answerBox.className = "sb-answer";
-
     const msg = document.createElement("div");
     msg.className = "sb-msg";
-
     const controls = document.createElement("div");
     controls.className = "sb-controls";
 
@@ -448,7 +423,7 @@ function renderSentenceBuilder(list) {
         }, 900);
       } else {
         wrongCount++;
-        // برگرداندن کلمات به بالا و خالی کردن کادر جواب
+        // ✅ برگرداندن کلمات به بالا و خالی کردن کادر جواب
         answer = [];
         drawAnswer();
         drawPool();
@@ -487,5 +462,4 @@ function renderSentenceBuilder(list) {
   contentArea.appendChild(wrap);
 }
 
-// ---------- INIT ----------
 renderHome();
