@@ -1,10 +1,8 @@
-// ==================== DATA FOR ALL LESSONS ====================
 window.LESSONS = window.LESSONS || {};
 
 window.LESSONS.lesson1 = {
   title: "Lesson 1: Sense of Appreciation",
 
-  // ---------- READING ----------
   reading: {
     title: "Respect your Parents",
     fullText: `On a spring morning, an old woman was sitting on the sofa in her house. Her young son was reading a newspaper. Suddenly a pigeon sat on the window. The mother asked her son quietly, "What is this?" The son replied: "It is a pigeon". After a few minutes, she asked her son for the second time, "What is this?" The son said, "Mom, I have just told you, 'It is a pigeon, a pigeon'". After a little while, the old mother asked her son for the third time, "What is this?" This time the son shouted at his mother, "Why do you keep asking me the same question again and again? Are you hard of hearing?" A little later, the mother went to her room and came back with an old diary. She said, "My dear son, I bought this diary when you were born". Then, she opened a page and kindly asked her son to read that page. The son looked at the page, paused and started reading it aloud: "Today my little son was sitting on my lap, when a pigeon sat on the window. My son asked me what it was 15 times, and I replied to him all 15 times that it was a pigeon. I hugged him lovingly each time when he asked me the same question again and again. I did not feel angry at all. I was actually feeling happy for my lovely child." Suddenly the son burst into tears, hugged his old mother and said repeatedly, "Mom, mom, forgive me; please forgive me." The old woman hugged her son, kissed him and said calmly, "We must care for those who once cared for us. We all know how parents cared for their children for every little thing. Children must love them, respect them, and care for them".`,
@@ -34,7 +32,6 @@ window.LESSONS.lesson1 = {
     ]
   },
 
-  // ---------- CONVERSATION ----------
   conversation: {
     title: "Talking about a Great Person",
     fullText: `Sara has been in the Children's Medical Center for a week. She has caught a terrible flu. The doctor told her to stay there to get better. There is a photograph of an old man on the wall. While the nurse is taking her temperature, they start talking.
@@ -81,7 +78,6 @@ Sara: Really?! That's interesting!`,
     ]
   },
 
-  // ---------- GAME PAIRS ----------
   gamePairs: [
     { word: "Physician", def: "A doctor" },
     { word: "Famous", def: "Well-known" },
@@ -132,7 +128,6 @@ Sara: Really?! That's interesting!`,
     { word: "Responsibility", def: "Duty, obligation / something one is required to do" }
   ],
 
-  // ---------- FLASHCARDS (with Persian meaning) ----------
   flashcards: [
     { front: "Physician", back: "A doctor", fa: "پزشک / طبیب" },
     { front: "Famous", back: "Well-known", fa: "مشهور / معروف" },
@@ -183,7 +178,6 @@ Sara: Really?! That's interesting!`,
     { front: "Responsibility", back: "Duty, obligation / something one is required to do", fa: "مسئولیت / وظیفه" }
   ],
 
-  // ---------- FILL IN THE BLANKS ----------
   blanks: [
     { sentence: "Dr. Gharib was a famous ___.", answer: "physician", hint: "پزشک" },
     { sentence: "After receiving his ___, he went abroad to study medicine.", answer: "diploma", hint: "دیپلم" },
@@ -202,7 +196,6 @@ Sara: Really?! That's interesting!`,
     { sentence: "Teenagers who help others are more ___ in life.", answer: "successful", hint: "موفق" }
   ],
 
-  // ---------- SENTENCE BUILDER ----------
   sentenceBuilder: [
     { words: ["Dr.", "Gharib", "was", "a", "famous", "physician."], correct: "Dr. Gharib was a famous physician." },
     { words: ["He", "went", "abroad", "to", "study", "medicine."], correct: "He went abroad to study medicine." },
